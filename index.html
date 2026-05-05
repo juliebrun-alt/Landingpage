@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nouveaux Visages</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #f5f0e8;
+      --dark: #1a1a1a;
+      --red: #c41230;
+      --gold: #b8935a;
+      --grey: #6b6b6b;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ──────────────────────────────────────────────────────────── */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(26,26,26,0.7) 100%);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1800&q=80') center/cover no-repeat;
+      opacity: 0.55;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: #fff;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.5) 0%, transparent 100%);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(0.6); }
+    }
+
+    /* ─── NOUVEAUX VISAGES ──────────────────────────────────────────────── */
+    .nouveaux-visages {
+      padding: 0;
+      background: var(--cream);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── Temps 1 : Bloc intro ──────────────────────────────────────────── */
+    .nv-intro {
+      padding: 8rem 5vw 5rem;
+      max-width: 900px;
+    }
+
+    .nv-overline {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+
+      /* État initial Temps 1 */
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .nv-overline::before {
+      content: '';
+      display: inline-block;
+      width: 40px;
+      height: 1px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .nv-title {
+      font-size: clamp(2.2rem, 5.5vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--dark);
+      letter-spacing: -0.015em;
+      margin-bottom: 2rem;
+
+      /* État initial Temps 1 */
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.12s,
+                  transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.12s;
+    }
+
+    .nv-lead {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      line-height: 1.75;
+      color: var(--grey);
+      max-width: 560px;
+
+      /* État initial Temps 1 */
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.28s,
+                  transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.28s;
+    }
+
+    /* Temps 1 déclenché */
+    .nv-step-1 .nv-overline,
+    .nv-step-1 .nv-title,
+    .nv-step-1 .nv-lead {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Temps 2 : Grille de cartes ────────────────────────────────────── */
+    .nv-grid-wrapper {
+      padding: 1rem 5vw 8rem;
+    }
+
+    .nv-divider {
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 4rem;
+
+      /* État initial Temps 2 */
+      transition: width 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .nv-step-2 .nv-divider {
+      width: 80px;
+    }
+
+    .nv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .nv-card {
+      opacity: 0;
+      transform: translateY(60px);
+    }
+
+    /* Temps 2 déclenché — stagger via nth-child */
+    .nv-step-2 .nv-card:nth-child(1) {
+      animation: cardReveal 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s forwards;
+    }
+    .nv-step-2 .nv-card:nth-child(2) {
+      animation: cardReveal 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.18s forwards;
+    }
+    .nv-step-2 .nv-card:nth-child(3) {
+      animation: cardReveal 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.31s forwards;
+    }
+    .nv-step-2 .nv-card:nth-child(4) {
+      animation: cardReveal 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.44s forwards;
+    }
+    .nv-step-2 .nv-card:nth-child(5) {
+      animation: cardReveal 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.57s forwards;
+    }
+    .nv-step-2 .nv-card:nth-child(6) {
+      animation: cardReveal 0.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.70s forwards;
+    }
+
+    @keyframes cardReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nv-card-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      background: #d4cfc5;
+      margin-bottom: 1.25rem;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .nv-card:hover .nv-card-img {
+      transform: scale(1.03);
+    }
+
+    .nv-card-img-wrap {
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .nv-card-tag {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+
+    .nv-card-name {
+      font-size: 1.3rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 0.4rem;
+    }
+
+    .nv-card-resto {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 0.8rem;
+      color: var(--grey);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── SECTION SUIVANTE (padding visuel) ────────────────────────────── */
+    .next-section {
+      padding: 8rem 5vw;
+      background: var(--dark);
+      color: #fff;
+      text-align: center;
+    }
+
+    .next-section p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.5);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ─────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Guide Michelin · Sélection 2025</p>
+      <h1 class="hero-title">L'Art<br>de l'Accueil</h1>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-line"></div>
+      Défiler
+    </div>
+  </section>
+
+  <!-- ── NOUVEAUX VISAGES ──────────────────────────────────────────────── -->
+  <section class="nouveaux-visages" id="nouveaux-visages">
+
+    <!-- Temps 1 : Texte intro -->
+    <div class="nv-intro" id="nv-trigger">
+      <p class="nv-overline">Nouveaux Visages</p>
+      <h2 class="nv-title">Les chefs qui<br>réinventent la table</h2>
+      <p class="nv-lead">
+        Cette année, le Guide Michelin met en lumière une nouvelle génération
+        de talents. Des cuisiniers qui portent en eux la mémoire d'une cuisine
+        ancestrale tout en osant la réinventer.
+      </p>
+    </div>
+
+    <!-- Temps 2 : Grille -->
+    <div class="nv-grid-wrapper" id="nv-grid-trigger">
+      <div class="nv-divider"></div>
+      <div class="nv-grid">
+
+        <article class="nv-card">
+          <div class="nv-card-img-wrap">
+            <img class="nv-card-img"
+              src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&q=80"
+              alt="Chef Amara Diallo" loading="lazy" />
+          </div>
+          <p class="nv-card-tag">Étoile Verte</p>
+          <h3 class="nv-card-name">Amara Diallo</h3>
+          <p class="nv-card-resto">Le Jardin des Sens · Paris 11<sup>e</sup></p>
+        </article>
+
+        <article class="nv-card">
+          <div class="nv-card-img-wrap">
+            <img class="nv-card-img"
+              src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80"
+              alt="Chef Sonia Marchetti" loading="lazy" />
+          </div>
+          <p class="nv-card-tag">Bib Gourmand</p>
+          <h3 class="nv-card-name">Sonia Marchetti</h3>
+          <p class="nv-card-resto">Osteria Selvatica · Lyon</p>
+        </article>
+
+        <article class="nv-card">
+          <div class="nv-card-img-wrap">
+            <img class="nv-card-img"
+              src="https://images.unsplash.com/photo-1581299894007-aaa50297cf16?w=600&q=80"
+              alt="Chef Kenji Mori" loading="lazy" />
+          </div>
+          <p class="nv-card-tag">Nouvelle Étoile</p>
+          <h3 class="nv-card-name">Kenji Mori</h3>
+          <p class="nv-card-resto">Kōmorebi · Bordeaux</p>
+        </article>
+
+        <article class="nv-card">
+          <div class="nv-card-img-wrap">
+            <img class="nv-card-img"
+              src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80"
+              alt="Chef Fatima Ouali" loading="lazy" />
+          </div>
+          <p class="nv-card-tag">Étoile Verte</p>
+          <h3 class="nv-card-name">Fatima Ouali</h3>
+          <p class="nv-card-resto">Racines · Marseille</p>
+        </article>
+
+        <article class="nv-card">
+          <div class="nv-card-img-wrap">
+            <img class="nv-card-img"
+              src="https://images.unsplash.com/photo-1544025162-d76538a8c7b9?w=600&q=80"
+              alt="Chef Hugo Lefèvre" loading="lazy" />
+          </div>
+          <p class="nv-card-tag">Bib Gourmand</p>
+          <h3 class="nv-card-name">Hugo Lefèvre</h3>
+          <p class="nv-card-resto">Braise · Nantes</p>
+        </article>
+
+        <article class="nv-card">
+          <div class="nv-card-img-wrap">
+            <img class="nv-card-img"
+              src="https://images.unsplash.com/photo-1507048331197-7d4ac70811cf?w=600&q=80"
+              alt="Chef Layla Al-Hassan" loading="lazy" />
+          </div>
+          <p class="nv-card-tag">Nouvelle Étoile</p>
+          <h3 class="nv-card-name">Layla Al-Hassan</h3>
+          <p class="nv-card-resto">Bahr · Nice</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="next-section">
+    <p>Guide Michelin France · 2025</p>
+  </section>
+
+  <script>
+    const section = document.getElementById('nouveaux-visages');
+    const intro   = document.getElementById('nv-trigger');
+    const grid    = document.getElementById('nv-grid-trigger');
+
+    // ── Temps 1 : intro visible à ~15% ──────────────────────────────────
+    const obs1 = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add('nv-step-1');
+          obs1.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    obs1.observe(intro);
+
+    // ── Temps 2 : grille visible à ~10% ─────────────────────────────────
+    const obs2 = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add('nv-step-2');
+          obs2.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    obs2.observe(grid);
+  </script>
+</body>
+</html>
